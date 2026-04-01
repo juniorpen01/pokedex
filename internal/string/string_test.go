@@ -3,6 +3,7 @@ package string_test
 import (
 	"os"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -30,24 +31,38 @@ func TestCatStringTimes(t *testing.T) {
 		strSlice = append(strSlice, string(str))
 	}
 
-	catStr := ""
+	wg := sync.WaitGroup{}
 
-	start := time.Now()
+	wg.Add(2)
 
-	for _, str := range strSlice {
-		catStr += str
-	}
+	go func() {
+		defer wg.Done()
 
-	t.Log(time.Since(start))
+		catStr := ""
 
-	strBuilder := strings.Builder{}
-	strBuilder.Grow(len(strSlice))
+		start := time.Now()
 
-	start = time.Now()
+		for _, str := range strSlice {
+			catStr += str
+		}
 
-	for _, str := range strSlice {
-		strBuilder.WriteString(str)
-	}
+		t.Log(time.Since(start))
+	}()
 
-	t.Log(time.Since(start))
+	go func() {
+		defer wg.Done()
+
+		strBuilder := strings.Builder{}
+		strBuilder.Grow(len(strSlice))
+
+		start := time.Now()
+
+		for _, str := range strSlice {
+			strBuilder.WriteString(str)
+		}
+
+		t.Log(time.Since(start))
+	}()
+
+	wg.Wait()
 }
