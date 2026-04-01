@@ -53,12 +53,12 @@ func TestCatStringTimes(t *testing.T) {
 		defer wg.Done()
 
 		strBuilder := strings.Builder{}
-		strBuilder.Grow(len(strSlice))
+		strBuilder.Grow(len(data))
 
 		start := time.Now()
 
-		for _, str := range strSlice {
-			strBuilder.WriteString(str)
+		for _, b := range data {
+			strBuilder.WriteByte(b)
 		}
 
 		t.Log(time.Since(start))
