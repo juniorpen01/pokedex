@@ -6,12 +6,13 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"unicode/utf8"
 )
 
 func TestDiacritics(t *testing.T) {
 	cases := [...]string{"Köln Königstiger", "Grande Armée", "Luftwaffe Stalag Luft III"}
 	for _, c := range cases {
-		t.Log(len(c)) // byte length
+		t.Log(len(c), utf8.RuneCountInString(c)) // byte length, rune count
 		for i, v := range c {
 			t.Logf("%d %d %d %c", i, c[i], v, v) // int, uint8, int32 int32 as char
 		}
