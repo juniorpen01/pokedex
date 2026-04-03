@@ -5,25 +5,14 @@ import (
 	"log/slog"
 	"net/http"
 
+	"github.com/juniorpen01/pokedex/internal/api/handlers"
 	"github.com/juniorpen01/pokedex/internal/api/middleware"
 )
 
 const port = 8080
 
 func CreateAndRun() {
-	// http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-	// 	w.Write([]byte("dougdougsougsoug"))
-	// })
-
-	// http.HandleFunc("GET /bases", func(w http.ResponseWriter, r *http.Request) {
-	// 	w.Write([]byte("dougdougsougsougbases"))
-	// })
-
-	// http.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-	// 	w.Write([]byte("dougdougsougsoug/"))
-	// })
-
-	http.Handle("/account", middleware.Authorization(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {})))
+	http.Handle("/account", middleware.Authorization(http.HandlerFunc(handlers.GetCoinBalance)))
 
 	addr := fmt.Sprintf(":%d", port)
 	url := fmt.Sprintf("http://localhost:%d", port)

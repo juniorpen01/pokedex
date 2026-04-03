@@ -4,6 +4,6 @@ import "net/http"
 
 // TODO: understand how to override strip slashes
 
-func HandleFunc(w http.ResponseWriter, r *http.Request) {
+func GetCoinBalance(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("dougdougsougsoug/"))
 }
