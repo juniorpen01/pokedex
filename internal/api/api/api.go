@@ -6,11 +6,13 @@ import (
 )
 
 // TODO: idk yet just follow the tutorial
-type CoinBalanceParams struct {
-	username string
-}
+//
+//	type CoinBalanceParams struct {
+//		username string
+//	}
 type CoinBalanceResp struct {
-	code, balance int
+	Code    int `json:"code"`
+	Balance int `json:"balance"`
 }
 type Error struct {
 	Message string `json:"message"`

@@ -15,7 +15,7 @@ const port = 8080
 func CreateAndRun() {
 	db := db.MockDb{}
 
-	http.Handle("/account", middleware.Authorization(db)(http.HandlerFunc(handlers.GetCoinBalance)))
+	http.Handle("/account", middleware.Authorization(db)(http.HandlerFunc(handlers.GetCoinBalance(db))))
 
 	addr := fmt.Sprintf(":%d", port)
 	url := fmt.Sprintf("http://localhost:%d", port)

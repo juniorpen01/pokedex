@@ -17,6 +17,6 @@ type loginDetails struct {
 }
 
 type coinDetails struct {
-	coins int
+	Coins int
 	//, userid int
 }
